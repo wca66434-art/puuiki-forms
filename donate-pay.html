@@ -1,5 +1,14 @@
 <!DOCTYPE html>
-<!-- WCA Donate & Pay — V58 — 12-6-26
+<!-- WCA Donate & Pay — V60 — 12-6-26
+     V60 changes (from V59): the paper-form note in the right-side box now sends people to
+     the WCA Forms page (waialuacommunityassociation.org/forms, opens in the full window)
+     instead of listing each PDF. Membership tab's 2026/2027 paper-form link unchanged.
+     V59 changes (from V58): AUTOMATIC YEAR. The page reads today's date in Hawaiʻi time
+     and uses that year for: membership year (Step 1 + review), membership and car wash
+     waiver expiry, the waiver year sent to WCA, and the membership paper-form link.
+     Switches by itself at midnight Dec 31 (HST). In December the next year's paper form
+     is also shown. Fund-progress year/totals are NOT automatic — update FUNDS by hand.
+     New membership PDF each year: add it to MEMBERSHIP_PDFS (search for it below).
      V58 changes (from V57): paper-form note in the right-side box now links directly to
      the PDFs on GitHub (was "scroll down to the Paper Forms section", which only exists on
      the Wix page) and its broken column layout is fixed; Membership intro links its 2026/2027
@@ -399,7 +408,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       <div class="panel-ey">Join the WCA community</div>
       <h2 class="panel-h2">Membership</h2>
       <div class="panel-rule"></div>
-      <p class="panel-p">How would you like to apply? Online takes about 60 seconds. You can also download the paper form (<a href="https://wca66434-art.github.io/puuiki-forms/WCA-Membership-Application.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">2026</a> or <a href="https://wca66434-art.github.io/puuiki-forms/2027-Membership-Application.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">2027</a>), print it, and return it to the WCA office.</p>
+      <p class="panel-p">How would you like to apply? Online takes about 60 seconds. You can also download the paper form (<span class="mem-pdf-intro"></span>), print it, and return it to the WCA office.</p>
       <div class="choice-screen" style="grid-template-columns:1fr;max-width:400px">
         <div class="choice-card primary">
           <span class="choice-badge">Recommended</span>
@@ -427,7 +436,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         <div class="panel-ey">Step 1 of 3</div>
         <h2 class="panel-h2">Choose your membership</h2>
         <div class="panel-rule"></div>
-        <p class="panel-p">Select the membership that fits you. Membership year runs January 1 – December 31.</p>
+        <p class="panel-p">Select the membership that fits you. Membership year runs January 1 – December 31, <span class="wca-year">2026</span>.</p>
         <div class="opt-grid cols2" id="grid-membership">
           <div class="oc" data-key="mem-ind" data-name="Individual membership" data-memo="WCA Individual Membership" data-fixed="25" data-note="One year. Voting rights, event discounts, free parking." data-type="Individual">
             <div class="oc-top"><div class="oc-ico"><i class="ti ti-user"></i></div><div class="oc-check"><i class="ti ti-check"></i></div></div>
@@ -492,7 +501,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
           </div>
           <div class="form-agree" style="margin-top:8px;background:#fff5f0;border:1px solid #f5c8b0">
             <input type="checkbox" id="mem-waiver" style="width:15px;height:15px;flex-shrink:0;cursor:pointer;margin-top:2px">
-            <label for="mem-waiver" style="cursor:pointer;font-size:12px;color:var(--tx)"><strong>Waiver &amp; Release — I agree.</strong> I acknowledge there are certain risks to participants in programs and activities at WCA facilities. I voluntarily assume full risk of any injuries or damages. I waive and release all claims against the Waialua Community Association, its trustees, agents, volunteers, and employees. I also grant WCA the right to use photographs or recordings made during my participation. This waiver expires December 31, 2026.</label>
+            <label for="mem-waiver" style="cursor:pointer;font-size:12px;color:var(--tx)"><strong>Waiver &amp; Release — I agree.</strong> I acknowledge there are certain risks to participants in programs and activities at WCA facilities. I voluntarily assume full risk of any injuries or damages. I waive and release all claims against the Waialua Community Association, its trustees, agents, volunteers, and employees. I also grant WCA the right to use photographs or recordings made during my participation. This waiver expires December 31, <span class="wca-year">2026</span>.</label>
           </div>
         </div>
         <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
@@ -512,7 +521,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
           <div class="summary-row"><span class="summary-label">Membership tier</span><span class="summary-val" id="sum-tier">—</span></div>
           <div class="summary-row"><span class="summary-label">Name</span><span class="summary-val" id="sum-name">—</span></div>
           <div class="summary-row"><span class="summary-label">Email</span><span class="summary-val" id="sum-email">—</span></div>
-          <div class="summary-row"><span class="summary-label">Membership year</span><span class="summary-val">January 1 – December 31, 2026</span></div>
+          <div class="summary-row"><span class="summary-label">Membership year</span><span class="summary-val">January 1 – December 31, <span class="wca-year">2026</span></span></div>
           <div class="summary-row"><span class="summary-label">Amount due</span><span class="summary-val" id="sum-amt">—</span></div>
         </div>
         <p style="font-size:12px;color:var(--mu);margin-bottom:14px;line-height:1.6">Either button sends your application to WCA first. <strong>Pay now</strong> then opens Zeffy. <strong>Pay later</strong> lets you pay any time from the <strong>Pay my balance</strong> tab. The WCA office confirms within 1–2 business days.</p>
@@ -921,7 +930,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         </div>
         <div class="form-agree" style="margin-top:8px;background:#fff5f0;border:1px solid #f5c8b0">
           <input type="checkbox" id="cw-waiver" style="width:15px;height:15px;flex-shrink:0;cursor:pointer;margin-top:2px">
-          <label for="cw-waiver" style="cursor:pointer;font-size:12px;color:var(--tx)"><strong>Waiver &amp; Release — I agree.</strong> I acknowledge there are certain risks to participants in programs and activities at WCA facilities. I voluntarily assume full risk of any injuries or damages arising from the car wash. I waive and release all claims against the Waialua Community Association, its trustees, agents, volunteers, and employees. I also grant WCA the right to use photographs or recordings made during my participation. This waiver expires December 31, 2026.</label>
+          <label for="cw-waiver" style="cursor:pointer;font-size:12px;color:var(--tx)"><strong>Waiver &amp; Release — I agree.</strong> I acknowledge there are certain risks to participants in programs and activities at WCA facilities. I voluntarily assume full risk of any injuries or damages arising from the car wash. I waive and release all claims against the Waialua Community Association, its trustees, agents, volunteers, and employees. I also grant WCA the right to use photographs or recordings made during my participation. This waiver expires December 31, <span class="wca-year">2026</span>.</label>
         </div>
       </div>
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
@@ -1283,7 +1292,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       <div class="ow-item"><i class="ti ti-mail"></i>Mail check or money order to: 66-434 Kamehameha Hwy., Haleiwa, Hawaii 96712</div>
       <div class="ow-item"><i class="ti ti-phone"></i>Call (808) 637-4606 Mon–Fri 8am–12pm</div>
       <div class="ow-item"><i class="ti ti-map-pin"></i>Pay in person at our office</div>
-      <div class="ow-item" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)"><i class="ti ti-file-download" style="color:var(--dg)"></i><div><strong>Prefer a paper form?</strong> Download, print, and return it to the WCA office:<br><a href="https://wca66434-art.github.io/puuiki-forms/WCA-Facility-Rental-Application.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Facility Rental</a> · <a href="https://wca66434-art.github.io/puuiki-forms/WCA-Membership-Application.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Membership 2026</a> · <a href="https://wca66434-art.github.io/puuiki-forms/2027-Membership-Application.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Membership 2027</a> · <a href="https://wca66434-art.github.io/puuiki-forms/WCA-CarWash-Application.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Car Wash</a> · <a href="https://wca66434-art.github.io/puuiki-forms/Camping-Rental.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Camping</a> · <a href="https://wca66434-art.github.io/puuiki-forms/Pavilion-Rental.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Pavilion</a> · <a href="https://wca66434-art.github.io/puuiki-forms/wca-volunteer-signup.pdf" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">Volunteer</a></div></div>
+      <div class="ow-item" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)"><i class="ti ti-file-download" style="color:var(--dg)"></i><div><strong>Prefer a paper form?</strong> All WCA paper forms are on our <a href="https://www.waialuacommunityassociation.org/forms" target="_top" rel="noopener" style="color:var(--dg);font-weight:700">Forms page</a> (under <strong>Forms &amp; Payment</strong> in the menu). Download, print, and return it to the WCA office.</div></div>
     </div>
 
     <div class="prog-box" id="prog-box">
@@ -1684,7 +1693,8 @@ function memSubmit(mode) {
       phone:            _p || '(not provided)',
       mailing_address:  _addr_full,
       organization:     _org || '(not provided)',
-      waiver_agreed:    'Yes — 2026 General Waiver and Release',
+      waiver_agreed:    'Yes — ' + WCA_YEAR + ' General Waiver and Release',
+      membership_year:  'January 1 – December 31, ' + WCA_YEAR,
       membership_tier:  _t,
       amount_due:       _a,
       submitted:        new Date().toLocaleString('en-US',{timeZone:'Pacific/Honolulu'})
@@ -1754,7 +1764,7 @@ function cwSubmit(mode) {
   const fulladdr=[cwaddr,cwcity,cwstate,cwzip].filter(function(x){return x;}).join(', ');
   var _payWin = openPayWindow(mode);
   setPayBtns('cw', 'sending', mode);
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'b0b23799-d852-4bc3-ad54-b958bcccc705',subject:(mode==='later'?'[PAY LATER] ':'')+'WCA Car Wash — '+date+' — '+(org||fullname),payment_choice:payChoice(mode),from_name:fullname,name:fullname,email:email,replyTo:email,phone:phone,organization:org||'(individual)',mailing_address:fulladdr,event_date:date,fee:'$150',cgs_status:cgs,agree_own_supplies:a1?'Yes':'No',agree_car_wash_only_and_responsibility:a2?'Yes':'No',agree_full_payment_and_indemnify:a3?'Yes':'No',waiver_agreed:'Yes — 2026 General Waiver and Release',submitted:new Date().toLocaleString('en-US',{timeZone:'Pacific/Honolulu'})})})
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'b0b23799-d852-4bc3-ad54-b958bcccc705',subject:(mode==='later'?'[PAY LATER] ':'')+'WCA Car Wash — '+date+' — '+(org||fullname),payment_choice:payChoice(mode),from_name:fullname,name:fullname,email:email,replyTo:email,phone:phone,organization:org||'(individual)',mailing_address:fulladdr,event_date:date,fee:'$150',cgs_status:cgs,agree_own_supplies:a1?'Yes':'No',agree_car_wash_only_and_responsibility:a2?'Yes':'No',agree_full_payment_and_indemnify:a3?'Yes':'No',waiver_agreed:'Yes — '+WCA_YEAR+' General Waiver and Release',submitted:new Date().toLocaleString('en-US',{timeZone:'Pacific/Honolulu'})})})
     .then(function(r){return r.json();})
     .then(function(d){
       if(!d.success){
@@ -2575,8 +2585,34 @@ function voClear() {
   sendHeight();
 }
 
+/* ══ V59: AUTOMATIC YEAR (Hawaiʻi time) ══
+   Membership paper forms by year. Each new year: upload the new PDF to GitHub and
+   add a line here, e.g.  2028: '2028-Membership-Application.pdf'                 */
+var MEMBERSHIP_PDFS = {
+  2026: 'WCA-Membership-Application.pdf',
+  2027: '2027-Membership-Application.pdf'
+};
+var WCA_YEAR = parseInt(new Date().toLocaleDateString('en-US', {timeZone:'Pacific/Honolulu', year:'numeric'}), 10);
+function applyYear() {
+  document.querySelectorAll('.wca-year').forEach(function(e){ e.textContent = WCA_YEAR; });
+  var month = parseInt(new Date().toLocaleDateString('en-US', {timeZone:'Pacific/Honolulu', month:'numeric'}), 10);
+  var years = [WCA_YEAR];
+  if (month === 12 && MEMBERSHIP_PDFS[WCA_YEAR + 1]) years.push(WCA_YEAR + 1);   // December: also offer next year's form
+  years = years.filter(function(y){ return MEMBERSHIP_PDFS[y]; });
+  function link(y, label) {
+    return '<a href="https://wca66434-art.github.io/puuiki-forms/' + MEMBERSHIP_PDFS[y] + '" target="_blank" rel="noopener" style="color:var(--dg);font-weight:700">' + label + '</a>';
+  }
+  document.querySelectorAll('.mem-pdf-intro').forEach(function(e){
+    e.innerHTML = years.map(function(y){ return link(y, y); }).join(' or ') || 'available at the WCA office';
+  });
+  document.querySelectorAll('.mem-pdf-side').forEach(function(e){
+    e.innerHTML = years.map(function(y){ return link(y, 'Membership ' + y); }).join(' · ');
+  });
+}
+
 /* INIT */
 document.addEventListener('DOMContentLoaded', function() {
+  applyYear();
   initCampaign();
   updateMemo();
   /* V53: HASH ROUTING — donate-pay.html#rental opens the Rent a space tab.
