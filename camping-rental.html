@@ -1,5 +1,23 @@
 <!DOCTYPE html>
-<!-- WCA Puʻuiki Camping Rental Agreement — V1 — July 2026
+<!-- WCA Puʻuiki Camping Rental Agreement — V6 — Dec 5, 2026
+     V6: date less than 2 weeks away → deposit due with application; "Send & pay later" turned off and the page says why.
+     Also: removed the two remaining CONFIRM boxes (pricing, alcohol); Prohibited items rule now
+     includes the paper form's alcohol line.
+     — V5 — Dec 5, 2026
+     V5: Restrooms rule now says "(Kukui restrooms open)". Nothing else changed.
+     — V4 — Dec 5, 2026
+     V4: removed the Kukui restroom CONFIRM box and the [CONFIRM] tag in the Restrooms rule
+     (Kukui restrooms confirmed usable). Nothing else changed.
+     — V3 — Dec 5, 2026
+     V3: button reads "Application sent"; 2-week hold policy — date held 2 weeks from
+     submission, deposit due by that date or the date is released. Due-by date shown to
+     the applicant and sent to WCA (deposit_due_by). Nothing else changed.
+     — V2
+     V2: Sidebar Zeffy buttons stay LOCKED until the application is sent to WCA.
+     Step 3 'Send application' replaced by 'Send & pay now' / 'Send & pay later'.
+     Both email WCA first (pay-later subject starts with [PAY LATER]); Zeffy opens
+     only after WCA's copy is confirmed. Pay later points to donate-pay.html#balance.
+     — V1 — July 2026
      Built to match the visual system and submission pattern of donate_pay_V51.
      Search "CONFIRM" to find facts that need Trustee sign-off before this goes live.
      Search "WCA SETTINGS" to find the section you'll edit for fees/emails. -->
@@ -92,6 +110,14 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
 .clear-btn{background:transparent;color:var(--mu);border:1.5px solid var(--bd);padding:11px 18px;border-radius:7px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .submit-btn{background:var(--co);color:#fff;border:none;padding:13px 22px;border-radius:7px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .submit-btn:disabled{background:#ccc;cursor:not-allowed}
+/* V2 */
+.submit-btn.pay-later-btn{background:#fff;color:var(--dg);border:2px solid var(--dg)}
+.submit-btn.pay-later-btn:disabled{background:#eee;color:#999;border-color:#ccc}
+.pp-btn.locked{opacity:.4;cursor:not-allowed}
+.pay-lock-msg{background:rgba(255,255,255,0.12);border-radius:8px;padding:10px 12px;font-size:12px;color:#fff;line-height:1.5;margin-bottom:10px;text-align:center}
+.pay-note{margin-top:12px;padding:12px 14px;border-radius:8px;font-size:12px;line-height:1.65;background:#fff;border:1.5px solid var(--bd)}
+.pay-note.later{background:#fffbf0;border-color:#E8C878}
+.pay-note a.zbtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--dg);color:#fff;padding:10px 14px;border-radius:7px;font-weight:700;text-decoration:none}
 
 .app-summary{background:var(--bg2);border:1.5px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:16px}
 .summary-title{font-size:12px;font-weight:700;color:var(--dg);margin-bottom:10px;display:flex;align-items:center;gap:6px}
@@ -220,7 +246,6 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
 
       <label class="form-label" style="margin-top:6px;display:block">Campsite selection <span class="req">*</span></label>
       <div class="form-hint" style="margin-bottom:8px">Sites are 40ʼ × 40ʼ plots. Select every site your group is reserving — extended-family groups often need more than one.</div>
-      <div class="n-confirm"><i class="ti ti-alert-triangle"></i><div><strong>CONFIRM before publishing:</strong> Fee is calculated as $150/night for each of your first 2 campsites and $125/night for each site beyond that. The refundable deposit is a flat $100 regardless of how many sites you reserve. Neither rule appears in writing anywhere outside this form — Trustees need to formally approve and add this exact language to the paper Camping form before this goes live.</div></div>
 
       <div class="form-hint" style="font-weight:700;color:var(--tx);margin-bottom:4px">Right of driveway</div>
       <div class="pav-grid" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
@@ -258,17 +283,15 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       <div class="panel-rule"></div>
       <p class="panel-p">Please read and acknowledge each item below.</p>
 
-      <div class="n-confirm"><i class="ti ti-alert-triangle"></i><div><strong>CONFIRM before publishing:</strong> Kukui Pavilion — the park's only restroom facility — is currently marked "under repair" on the WCA site map. As written, this agreement still tells campers restrooms are available there. Trustees need to confirm actual current restroom status before this goes live.</div></div>
-      <div class="n-confirm"><i class="ti ti-alert-triangle"></i><div><strong>CONFIRM before publishing:</strong> The Camping agreement has no alcohol policy at all — the Pavilion agreement allows it with insurance, Camping is silent. Silence in a liability release doesn't mean "prohibited," it means ambiguous. Trustees need to state the actual rule so it can be added here.</div></div>
 
       <label class="rule-item"><input type="checkbox" id="r1" onchange="chkRules()"><span><strong>No Electricity:</strong> The park has no electrical supply grid.</span></label>
       <label class="rule-item"><input type="checkbox" id="r2" onchange="chkRules()"><span><strong>No Potable Water:</strong> There is no drinking water available on site. The water pumped to the park is unsafe for consumption and cooking — I will bring my own drinking and cooking water.</span></label>
-      <label class="rule-item"><input type="checkbox" id="r3" onchange="chkRules()"><span><strong>Restrooms:</strong> Restroom facilities are limited exclusively to the Kukui Pavilion. <em>[CONFIRM — see note above]</em> Showers are limited to hoses that drain directly into the ground — I will use only earth-friendly, biodegradable products.</span></label>
+      <label class="rule-item"><input type="checkbox" id="r3" onchange="chkRules()"><span><strong>Restrooms:</strong> Restroom facilities are limited exclusively to the Kukui Pavilion <strong>(Kukui restrooms open)</strong>. Showers are limited to hoses that drain directly into the ground — I will use only earth-friendly, biodegradable products.</span></label>
       <label class="rule-item"><input type="checkbox" id="r4" onchange="chkRules()"><span><strong>Pack it in, pack it out:</strong> I am completely responsible for removing all trash from my designated campsite upon check-out.</span></label>
       <label class="rule-item"><input type="checkbox" id="r5" onchange="chkRules()"><span><strong>Quiet hours 9:00 PM–7:00 AM:</strong> No amplified music, loud electronics, or disruptive noise after 9:00 PM.</span></label>
       <label class="rule-item"><input type="checkbox" id="r6" onchange="chkRules()"><span><strong>Fire safety:</strong> No open ground fires anywhere in the park. Any fire must be fully contained in an elevated, self-contained pit that I bring myself.</span></label>
       <label class="rule-item"><input type="checkbox" id="r7" onchange="chkRules()"><span><strong>Vehicles &amp; parking:</strong> Vehicles park strictly in designated areas only — never on grass or outside marked boundaries.</span></label>
-      <label class="rule-item"><input type="checkbox" id="r8" onchange="chkRules()"><span><strong>Prohibited items:</strong> Illegal drugs, firearms, and fireworks are strictly prohibited on park grounds.</span></label>
+      <label class="rule-item"><input type="checkbox" id="r8" onchange="chkRules()"><span><strong>Prohibited items:</strong> Illegal drugs, firearms, and fireworks are strictly prohibited on park grounds. Alcohol is prohibited unless explicitly authorized under event insurance.</span></label>
       <label class="rule-item"><input type="checkbox" id="r9" onchange="chkRules()"><span><strong>Restricted access:</strong> This agreement does not include beach or shoreline access.</span></label>
       <label class="rule-item"><input type="checkbox" id="r11" onchange="chkRules()"><span><strong>Indemnification &amp; release:</strong> WCA is not responsible for personal injury, illness, property damage, or lost/stolen items during my stay. I release, indemnify, and hold harmless the Waialua Community Association, its Trustees, officers, and staff from any claims arising from my use of WCA @ Puʻuiki Beach Park.</span></label>
 
@@ -302,9 +325,11 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       </div>
       <div class="form-hint" style="margin-bottom:16px">By typing your name above and submitting this form, you are providing your electronic signature, which has the same legal effect as a handwritten signature under the Hawaiʻi Uniform Electronic Transactions Act (HRS Chapter 489E).</div>
 
-      <p class="panel-p" style="margin-bottom:10px"><strong>Your date is not secured until a deposit is received and WCA confirms availability.</strong> Choose a payment option in the panel on the right, then submit below.</p>
+      <p class="panel-p" style="margin-bottom:10px"><strong>2-week hold:</strong> if your date is available, it is held for 2 weeks from the day you submit. <strong>Your deposit must be received within 2 weeks, or the date is released.</strong> Both buttons send your application to WCA first. <strong>Pay now</strong> then opens Zeffy. <strong>Pay later</strong> lets you pay from the WCA <strong>Pay my balance</strong> page before the 2 weeks are up.</p>
 
-      <button class="submit-btn" id="submit-btn" onclick="submitForm()" disabled>Send application <i class="ti ti-send" style="font-size:14px"></i></button>
+      <button class="submit-btn" id="submit-btn" onclick="submitForm('now')" disabled>Send &amp; pay now <i class="ti ti-credit-card" style="font-size:14px"></i></button>
+      <button class="submit-btn pay-later-btn" id="later-btn" onclick="submitForm('later')" disabled style="margin-left:8px">Send &amp; pay later <i class="ti ti-clock" style="font-size:14px"></i></button>
+      <div id="soon-note" style="display:none;margin:10px 0 0;padding:9px 12px;border-left:3px solid #e24b4a;background:#fff5f5;border-radius:0 6px 6px 0;font-size:12px;color:#7a1c1c"><strong>Your date is less than 2 weeks away, so your deposit is due with your application.</strong> Please use <strong>Send &amp; pay now</strong>.</div>
       <button class="clear-btn" onclick="clearAll()" style="margin-left:8px"><i class="ti ti-eraser" style="font-size:13px"></i>Clear form</button>
       <button class="print-btn" onclick="window.print()" style="margin-left:8px"><i class="ti ti-printer" style="font-size:13px"></i>Print / save my application</button>
 
@@ -312,11 +337,12 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         <div class="ss-title"><i class="ti ti-circle-check" style="font-size:16px"></i>Application sent to WCA</div>
         <div style="font-size:12px;line-height:1.7;color:var(--tx)">
           <strong>What happens next:</strong><br>
-          1. Pay using the button you chose on the right — Zeffy will email you a receipt with a transaction ID.<br>
+          1. Pay on Zeffy (now, or later from the Pay my balance page) — Zeffy will email you a receipt with a transaction ID.<br>
           2. Forward that receipt to <strong>wca66434@gmail.com</strong> so it can be matched to your application.<br>
           3. WCA will email you within 1–2 business days to confirm your date and payment. <strong>That email is your official booking confirmation</strong> — not this form, and not your payment alone.<br><br>
           Questions? Call (808) 637-4606, Mon–Fri 8am–12pm, or email wca66434@gmail.com.
         </div>
+        <div id="paynote"></div>
         <div id="mailto-copy-slot" style="margin-top:12px"></div>
       </div>
     </div>
@@ -338,6 +364,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         <div class="n-amber" style="background:rgba(255,255,255,0.08);border-left-color:var(--co);color:#F0D8C0;margin-bottom:12px">
           <strong>Important:</strong> Zeffy does not receive this amount automatically. Camping isn't a fixed listed price, so when you click a button below, select <strong>WCA Payment</strong> on Zeffy's page and enter the correct dollar amount yourself. Double-check it against the number above before sending.
         </div>
+        <div class="pay-lock-msg" id="pay-lock-msg"><i class="ti ti-lock"></i> Payment opens after you send your application in Step 3.</div>
         <div class="pp-btns">
           <a class="pp-btn" id="btn-deposit" href="#" target="_blank" rel="noopener"><span class="amt" id="btn-deposit-amt">Deposit</span><span class="lbl">Enter your calculated deposit amount</span></a>
           <a class="pp-btn" id="btn-fee" href="#" target="_blank" rel="noopener"><span class="amt" id="btn-fee-amt">Fee only</span><span class="lbl">Enter your calculated fee amount</span></a>
@@ -559,10 +586,21 @@ function getRuleAcceptance(){
   return { allChecked: allChecked, detail: detail, count: ids.length };
 }
 
+/* V6: date less than 2 weeks away → deposit due with the application (no 2-week hold) */
+function eventSoon(){
+  var v = document.getElementById('p-checkin') && document.getElementById('p-checkin').value;
+  if(!v) return false;
+  var today = new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Pacific/Honolulu'}) + 'T00:00:00');
+  return Math.round((new Date(v + 'T00:00:00') - today) / 86400000) < 14;
+}
 function chkSubmit(){
   var sig = document.getElementById('p-sig').value.trim();
   var pr = document.getElementById('p-print').value.trim();
-  document.getElementById('submit-btn').disabled = !(sig && pr);
+  var _done = document.getElementById('success').classList.contains('show');
+  document.getElementById('submit-btn').disabled = _done || !(sig && pr);
+  var _soon = eventSoon();
+  document.getElementById('later-btn').disabled = _done || !(sig && pr) || _soon;
+  var _sn = document.getElementById('soon-note'); if(_sn) _sn.style.display = (_soon && !_done) ? 'block' : 'none';
 }
 
 function goStep(n){
@@ -586,19 +624,40 @@ function goStep(n){
       ? 'All ' + ruleStatus.count + ' items accepted'
       : 'Incomplete — go back to Step 2';
     updateSideTotal();
+    chkSubmit();
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function submitForm(){
+var APP_SENT = false;   /* V2: true once WCA has the application — unlocks sidebar Zeffy buttons */
+var BALANCE_URL = 'https://wca66434-art.github.io/puuiki-forms/donate-pay.html#balance';
+function setPayLock(locked){
+  APP_SENT = !locked;
+  ['btn-deposit','btn-fee','btn-both'].forEach(function(id){
+    var b = document.getElementById(id); if(b) b.classList.toggle('locked', locked);
+  });
+  var m = document.getElementById('pay-lock-msg'); if(m) m.style.display = locked ? 'block' : 'none';
+}
+function submitForm(mode){
+  mode = mode || 'now';
   var rules = getRuleAcceptance();
   if(!rules.allChecked){
     alert('All ' + rules.count + ' park rules in Step 2 must be checked before this application can be sent. Please go back to Step 2.');
     return;
   }
-  var btn = document.getElementById('submit-btn');
-  btn.disabled = true;
+  var btn = document.getElementById(mode === 'now' ? 'submit-btn' : 'later-btn');
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('later-btn').disabled = true;
   btn.innerHTML = 'Sending… <i class="ti ti-loader-2" style="font-size:14px"></i>';
+  /* Open the tab during the tap so phone pop-up blockers allow it; it is sent
+     to Zeffy only after WCA's copy is confirmed, and closed if the send fails. */
+  var soon = eventSoon();
+  if(mode === 'later' && soon){ alert('Your date is less than 2 weeks away, so your deposit is due with your application. Please use Send & pay now.'); chkSubmit(); return; }
+  var dueBy = soon ? 'today, with your application (your date is less than 2 weeks away)' : new Date(Date.now() + 14*86400000).toLocaleDateString('en-US',{timeZone:'Pacific/Honolulu',weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  var payWin = null;
+  if(mode === 'now' && FORM_LIVE){
+    try{ payWin = window.open('', '_blank'); if(payWin) payWin.document.write('<p style="font-family:Arial,sans-serif;padding:28px;font-size:16px">Sending your application to the Waialua Community Association…<br><br>Zeffy will open in this tab in a moment.</p>'); }catch(e){ payWin = null; }
+  }
   var sites = getSelectedSites();
   var nights = getNights();
   var fee = campingFee(nights, sites.length);
@@ -606,7 +665,9 @@ function submitForm(){
   var total = fee + deposit;
   var payload = {
     access_key: WEB3FORMS_KEY,
-    subject: 'WCA Camping Rental — ' + document.getElementById('p-checkin').value + ' — ' + document.getElementById('p-name').value,
+    deposit_due_by: soon ? ('DUE NOW — ' + dueBy) : (dueBy + ' (2-week hold from submission — release date if unpaid)'),
+    payment_choice: mode === 'now' ? 'PAY NOW — applicant was sent to Zeffy to pay' : 'PAY LATER — NOT PAID YET. Applicant will pay from the Pay my balance page.',
+    subject: (mode === 'later' ? '[PAY LATER] ' : '') + 'WCA Camping Rental — ' + document.getElementById('p-checkin').value + ' — ' + document.getElementById('p-name').value,
     from_name: document.getElementById('p-name').value,
     applicant_name: document.getElementById('p-name').value,
     wca_member: document.getElementById('p-wca').value,
@@ -643,7 +704,15 @@ function submitForm(){
         throw new Error(d.message || 'Web3Forms submission failed');
       }
       btn.innerHTML = '<i class="ti ti-check"></i> Application sent';
+      if(payWin){ try{ payWin.location.href = ZEFFY_PAY_URL; }catch(e){} }
       document.getElementById('success').classList.add('show');
+      setPayLock(false);
+      var pn = document.getElementById('paynote');
+      if(pn){
+        pn.innerHTML = mode === 'now'
+          ? '<div class="pay-note"><strong>You chose Pay now.</strong> ' + (soon ? 'Your deposit is due now, with your application.' : 'Your date is held until ' + dueBy + ' while WCA confirms your payment.') + ' Zeffy opened in a new tab. If it did not open, tap below — you can also use the buttons on the right.<br><a class="zbtn" href="' + ZEFFY_PAY_URL + '" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>Open Zeffy to pay</a></div>'
+          : '<div class="pay-note later"><strong>You chose Pay later.</strong> WCA has your application. <strong>Your date is held until ' + dueBy + '.</strong> If your deposit is not received by then, the date is released.<br>Before then, go to the <a href="' + BALANCE_URL + '" style="color:var(--dg);font-weight:700">WCA Pay my balance page</a> and choose "Puʻuiki Camping".</div>';
+      }
       if(!FORM_LIVE){
         document.getElementById('success').innerHTML = '<div class="ss-title" style="color:#B91C1C"><i class="ti ti-alert-triangle" style="font-size:16px"></i>TEST MODE — this was NOT a real reservation</div><div style="font-size:12px;color:var(--tx)">This form is not yet approved by the WCA Board. Your submission was received for testing purposes only. No date has been held and no payment was requested. Do not act as though this reservation is confirmed.</div>';
       } else {
@@ -669,8 +738,10 @@ function submitForm(){
     })
     .catch(function(e){
       console.warn(e);
-      btn.disabled = false;
-      btn.innerHTML = 'Send application <i class="ti ti-send" style="font-size:14px"></i>';
+      if(payWin){ try{ payWin.close(); }catch(x){} }
+      document.getElementById('submit-btn').innerHTML = 'Send &amp; pay now <i class="ti ti-credit-card" style="font-size:14px"></i>';
+      document.getElementById('later-btn').innerHTML = 'Send &amp; pay later <i class="ti ti-clock" style="font-size:14px"></i>';
+      chkSubmit();
       alert('There was a problem sending your application. Please try again, or call (808) 637-4606 if the problem continues. Your date has NOT been reserved and no payment has been requested.');
     });
 }
@@ -691,7 +762,11 @@ function clearAll(){
     var successEl = document.getElementById('success'); if(successEl) successEl.classList.remove('show');
     calcNights();
     var submitBtn = document.getElementById('submit-btn');
-    if(submitBtn){ submitBtn.disabled = true; submitBtn.innerHTML = 'Send application <i class="ti ti-send" style="font-size:14px"></i>'; }
+    if(submitBtn){ submitBtn.disabled = true; submitBtn.innerHTML = 'Send &amp; pay now <i class="ti ti-credit-card" style="font-size:14px"></i>'; }
+    var laterBtn = document.getElementById('later-btn');
+    if(laterBtn){ laterBtn.disabled = true; laterBtn.innerHTML = 'Send &amp; pay later <i class="ti ti-clock" style="font-size:14px"></i>'; }
+    var pnc = document.getElementById('paynote'); if(pnc) pnc.innerHTML = '';
+    setPayLock(true);
     goStep(1);
     checkStep1();
     chkRules();
@@ -740,6 +815,20 @@ function applyZeffySettings(){
   });
 }
 document.addEventListener('DOMContentLoaded', renderPriceCopy);
+/* V2: sidebar Zeffy buttons do nothing until the application is sent. */
+function initPayLock(){
+  setPayLock(true);
+  ['btn-deposit','btn-fee','btn-both'].forEach(function(id){
+    var b = document.getElementById(id); if(!b) return;
+    b.addEventListener('click', function(e){
+      if(!APP_SENT){
+        e.preventDefault();
+        alert('Please send your application to WCA first (Step 3 — "Send & pay now" or "Send & pay later"). Payment opens after WCA receives your application.');
+      }
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', initPayLock);
 document.addEventListener('DOMContentLoaded', initLiveGate);
 document.addEventListener('DOMContentLoaded', applyZeffySettings);
 </script>
