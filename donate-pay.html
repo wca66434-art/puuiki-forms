@@ -1,5 +1,17 @@
 <!DOCTYPE html>
-<!-- WCA Donate & Pay — V63 — 12-6-26
+<!-- WCA Donate & Pay — V65 — 12-6-26
+     V65 changes (from V64) — Rent a space matched to the paper Facility Rental form:
+     - Courtesy 2-week hold; date less than 2 weeks away = FULL payment with application
+       (replaces the old 10-day rule). Event fee balance still due 15 days before event.
+     - Additional time: hourly rate for any event/use past the scheduled time, advance
+       approval, never past 11:00 PM, time after 10:00 PM cleanup only.
+     - Insurance proof 1 week before event. Security: min. 1 off-duty HPD officer (HPD may
+       require 2 by size/alcohol), min. 2 for concerts; licensed security company allowed.
+     - Non-compliance charge schedule shown in full. $30 kitchen cleaning fee term (kitchen
+       users only). New questions: stove-training person, entry fee, income, purpose/details,
+       total hours — all sent to WCA.
+     V64 changes (from V63): Rent a space price list said events were "7 hrs total";
+     corrected to 8 hrs max incl. setup & cleanup (matches paper form and the terms).
      V63 changes (from V62): Membership Pay now, and the Membership choices on Pay my balance,
      open the Zeffy membership campaign for the online membership year (2027 now) from
      ZEFFY_MEMBERSHIP_URLS. A year with no campaign listed falls back to "WCA Payments".
@@ -573,7 +585,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       <div class="panel-ey">Book a facility</div>
       <h2 class="panel-h2">Rent a space</h2>
       <div class="panel-rule"></div>
-      <div class="n-amber"><strong>Your date is not confirmed until WCA verifies availability and your payment is received and confirmed.</strong> Parties, events, and concerts require a <strong>$300 deposit</strong>. Hourly use requires <strong>full payment</strong> at time of booking. Dates are first-come, first-served. <strong>2-week hold:</strong> if your date is available, it is held for 2 weeks from the day you submit your application. Your deposit (or full payment for hourly use) must be received within those 2 weeks, or the date is released.</div>
+      <div class="n-amber"><strong>Your date is not confirmed until WCA verifies availability and your payment is received.</strong> Parties, events, and concerts require a <strong>$300 security deposit</strong>; the event fee balance is due 15 days before the event. Hourly use requires <strong>full payment</strong> at booking. <strong>Courtesy hold:</strong> if your date is available, WCA will hold it for 2 weeks from the day you apply; if payment is not received within those 2 weeks, the date is released. <strong>If your date is less than 2 weeks away, full payment is due with your application.</strong> Dates are first-come, first-served.</div>
       <p class="panel-p">Host your meeting, party, concert, or event at the WCA. Choose how to apply below.</p>
       <div class="choice-screen" style="grid-template-columns:1fr;max-width:400px">
         <div class="choice-card primary">
@@ -587,14 +599,14 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       </div>
       <!-- Fee quick reference -->
       <div class="rent-opts">
-        <div class="ropt"><div><h5>Gym — flat fee</h5><p>Up to 299 people · stage · kitchen · 7 hrs total</p></div><div class="ropt-price">$500</div></div>
-        <div class="ropt"><div><h5>Gym — hourly</h5><p>4-hr total block max including setup &amp; cleanup</p></div><div class="ropt-price">$75/hr</div></div>
-        <div class="ropt"><div><h5>Lawn — flat fee</h5><p>Outdoor events · 7 hrs total incl. setup &amp; cleanup</p></div><div class="ropt-price">$500</div></div>
-        <div class="ropt"><div><h5>Lawn — hourly</h5><p>4-hr total block max including setup &amp; cleanup</p></div><div class="ropt-price">$75/hr</div></div>
-        <div class="ropt"><div><h5>Gym &amp; Lawn combined</h5><p>Full facility · 7 hrs total incl. setup &amp; cleanup</p></div><div class="ropt-price">$1,000</div></div>
-        <div class="ropt"><div><h5>Atherton Room</h5><p>Small meetings · 4-hr block max · extra at $35/hr</p></div><div class="ropt-price">$35/hr</div></div>
-        <div class="ropt"><div><h5>Cottage #2</h5><p>Small groups · 4-hr block max · extra at $35/hr</p></div><div class="ropt-price">$35/hr</div></div>
-        <div class="ropt"><div><h5>Kitchen — one-time use</h5><p>Subject to availability · 4-hr max · stove training required</p></div><div class="ropt-price">$25/hr</div></div>
+        <div class="ropt"><div><h5>Gym — flat fee</h5><p>Up to 299 people · stage · kitchen · 8 hrs max incl. setup &amp; cleanup · extra time $75/hr</p></div><div class="ropt-price">$500</div></div>
+        <div class="ropt"><div><h5>Gym — hourly</h5><p>4-hr max incl. setup &amp; cleanup · extra time $75/hr with approval</p></div><div class="ropt-price">$75/hr</div></div>
+        <div class="ropt"><div><h5>Lawn — flat fee</h5><p>Outdoor events · 8 hrs max incl. setup &amp; cleanup · extra time $75/hr</p></div><div class="ropt-price">$500</div></div>
+        <div class="ropt"><div><h5>Lawn — hourly</h5><p>4-hr max incl. setup &amp; cleanup · extra time $75/hr with approval</p></div><div class="ropt-price">$75/hr</div></div>
+        <div class="ropt"><div><h5>Gym &amp; Lawn combined</h5><p>Full facility · 8 hrs max incl. setup &amp; cleanup · extra time $75/hr</p></div><div class="ropt-price">$1,000</div></div>
+        <div class="ropt"><div><h5>Atherton Room</h5><p>Small meetings · 4-hr max · extra time $35/hr with approval</p></div><div class="ropt-price">$35/hr</div></div>
+        <div class="ropt"><div><h5>Cottage #2</h5><p>Small groups · 4-hr max · extra time $35/hr with approval</p></div><div class="ropt-price">$35/hr</div></div>
+        <div class="ropt"><div><h5>Kitchen — one-time use</h5><p>Subject to availability · 4-hr max · extra time $25/hr with approval · stove training required · $30 fee if not left clean</p></div><div class="ropt-price">$25/hr</div></div>
         <div class="ropt"><div><h5>Parking Lot — Car Wash</h5><p>Check office for available date · 7:00 AM – 3:00 PM</p></div><div class="ropt-price">$150 flat</div></div>
       </div>
       <div style="font-size:12px;color:var(--mu);margin-top:10px;padding:8px 12px;background:var(--pa);border-radius:6px;line-height:1.65">
@@ -607,7 +619,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       <div class="panel-ey">Step 2 of 4</div>
       <h2 class="panel-h2">Your application</h2>
       <div class="panel-rule"></div>
-      <div class="n-amber"><strong>Your date is not secured until payment is received.</strong> Parties, events, and concerts require a <strong>$300 deposit</strong> to hold the date — maximum 8 hours including setup &amp; cleanup. Amplified music/sound must stop by <strong>9:30 PM</strong>; guests may remain until <strong>10:00 PM</strong>; all persons off premises by <strong>11:00 PM</strong>. Need more time for setup or cleanup? Additional time beyond 8 hours is available at <strong>$75/hour</strong> with advance approval — contact the WCA office before your event. Hourly use requires <strong>full payment</strong> at time of booking — maximum 4 hours. Complete this form, agree to terms, then pay via Zeffy.</div>
+      <div class="n-amber"><strong>Your date is not confirmed until payment is received.</strong> <strong>Parties, events, and concerts:</strong> $300 security deposit; maximum <strong>8 hours</strong> including setup and cleanup. <strong>Hourly use:</strong> full payment at booking; maximum <strong>4 hours</strong> including setup and cleanup. Amplified music/sound must stop by <strong>9:30 PM</strong>; guests may remain until <strong>10:00 PM</strong>; all persons must be off the premises by <strong>11:00 PM</strong>. <strong>Additional time:</strong> if you need more than your scheduled time, for any event or use, the extra time is charged at the hourly rate for the space reserved ($75/hour for events) and requires advance approval from the WCA office. Additional time may not extend past 11:00 PM, and time after 10:00 PM is for cleanup only. Complete this form, agree to the terms, then pay via Zeffy.</div>
 
       <div class="app-form">
         <div class="form-group"><label class="form-label">Name / Organization</label><input class="form-input" type="text" id="rf-org" placeholder="Organization name (optional — leave blank if individual)"><div class="form-hint">Only required if applying on behalf of an organization</div></div>
@@ -735,10 +747,27 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
 
         <div class="form-row">
           <div class="form-group"><label class="form-label">Alcohol served?</label>
-            <select class="form-input" id="rf-alcohol" onchange="updateRentTerms()"><option value="no">No</option><option value="yes">Yes — insurance must include alcohol coverage</option></select></div>
+            <select class="form-input" id="rf-alcohol" onchange="updateRentTerms()"><option value="no">No</option><option value="yes">Yes — event insurance must include alcohol coverage</option></select></div>
           <div class="form-group"><label class="form-label">Gas range used?</label>
-            <select class="form-input" id="rf-gas"><option value="no">No</option><option value="yes">Yes — stove training required week before event</option></select></div>
+            <select class="form-input" id="rf-gas" onchange="rentExtraChk(); updateRentTerms()"><option value="no">No</option><option value="yes">Yes — stove training required the week before the event</option></select></div>
         </div>
+        <div class="form-group" id="rf-stove-row" style="display:none"><label class="form-label">Name of person(s) for stove training <span class="req">*</span></label>
+          <input class="form-input" type="text" id="rf-stove" placeholder="Who will be trained to use the gas range"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Will attendees be charged a fee to enter?</label>
+            <select class="form-input" id="rf-entryfee" onchange="rentExtraChk()"><option value="no">No</option><option value="yes">Yes</option></select></div>
+          <div class="form-group" id="rf-entryamt-row" style="display:none"><label class="form-label">If yes, how much?</label>
+            <input class="form-input" type="text" id="rf-entryamt" placeholder="e.g. $10 per person"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Will this event generate commercial or personal income for the renter?</label>
+            <select class="form-input" id="rf-income"><option value="no">No</option><option value="yes">Yes</option></select>
+            <div class="form-hint">Commercial use requires prior written approval from the WCA Executive Committee.</div></div>
+          <div class="form-group"><label class="form-label">Total hours (including setup &amp; cleanup)</label>
+            <input class="form-input" type="number" id="rf-totalhours" min="1" max="8" placeholder="e.g. 6"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Purpose / additional details</label>
+          <textarea class="form-input" id="rf-details" rows="3" style="resize:vertical" placeholder="Anything WCA should know about your event or use"></textarea></div>
       </div>
 
       <div style="margin-bottom:8px;margin-top:16px">
@@ -764,21 +793,22 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
       <div style="background:#fff;border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px">
         <div style="font-size:13px;font-weight:600;color:var(--dg);margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="ti ti-clipboard-check" style="font-size:15px"></i>Check all items to proceed to payment</div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div id="rc1-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc1" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Event insurance:</strong> Required for all parties, events, and concerts. I will obtain coverage naming WCA as additional insured and provide proof before the event. (Also required for hourly use if alcohol is served.)</span></label></div>
+          <div id="rc1-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc1" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Event insurance:</strong> Required for all parties, events, and concerts, and for any use (including hourly) where alcohol is served. I will obtain coverage naming WCA as an additional insured — including alcohol coverage if alcohol will be served — and provide proof to WCA <strong>no later than 1 week before the event</strong>.</span></label></div>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc2" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Alcohol:</strong> No alcohol without event insurance that includes alcohol coverage. No glass bottles or glassware on premises.</span></label>
-          <div id="rc3-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc3" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Security:</strong> I will provide an off-duty HPD officer or licensed certified guard service (two for concerts) and submit proof to WCA before the event.</span></label></div>
+          <div id="rc3-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc3" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Security:</strong> I will provide a minimum of <strong>one off-duty HPD officer</strong> for the entire event (HPD may require two, depending on the size of the event and alcohol use), and a minimum of <strong>two for concerts</strong>. A licensed, certified security company may be used in place of HPD officers. I will submit proof to WCA before the event.</span></label></div>
           <div id="rc14-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#7a1c1c;cursor:pointer;line-height:1.6;padding:8px;background:#fff5f5;border-radius:6px"><input type="checkbox" id="rc14" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>No open fires or fireworks:</strong> Absolutely no open fires, candles, or fireworks anywhere on WCA property. Any illegal activity including fireworks will result in forfeiture of the entire deposit and may result in ban from future use.</span></label></div>
-          <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#7a1c1c;cursor:pointer;line-height:1.6;padding:8px;background:#fff5f5;border-radius:6px"><input type="checkbox" id="rc4" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Time limits &amp; curfew — City Ordinance:</strong> Hourly use maximum 4 hours. Party/event maximum 8 hours including setup and cleanup — additional setup/cleanup time beyond 8 hours available at $75/hour with advance WCA approval. All amplified sound must stop by 9:30 PM; guests may remain until 10:00 PM. All persons must be off premises by 11:00 PM. Violations may result in loss of deposit and ban from future use.</span></label>
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#7a1c1c;cursor:pointer;line-height:1.6;padding:8px;background:#fff5f5;border-radius:6px"><input type="checkbox" id="rc4" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Time limits &amp; curfew — City Ordinance:</strong> Hourly use: maximum 4 hours including setup and cleanup. Parties/events: maximum 8 hours including setup and cleanup. If more than the scheduled time is needed, for any event or use, the additional time is charged at the hourly rate for the space reserved ($75/hour for events) and requires advance WCA approval. Additional time may not extend past 11:00 PM, and time after 10:00 PM is for cleanup only. All amplified sound must stop by 9:30 PM; guests may remain until 10:00 PM; all persons must be off the premises by 11:00 PM. Violations may result in loss of the deposit and a ban from future use.</span></label>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc5" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Decorations:</strong> No nails, staples, or glass. All tape removed after event. No glass cups or bottles on premises.</span></label>
+          <div id="rc18-wrap" style="display:none"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc18" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Kitchen (kitchen users only):</strong> The kitchen must be left clean after use, and nothing may be left in the refrigerator. A <strong>$30 cleaning fee</strong> applies if the kitchen is not left clean.</span></label></div>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc6" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Cleanup:</strong> Gym floor, kitchen, bathrooms cleaned. All trash hauled off site. Lights off, doors locked. Jalousies closed. Keys returned to lock box.</span></label>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc7" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Restricted areas:</strong> Guests kept out of NSCC and leech field areas. Children off stage. 25ft clearance from gas tank. No open fires or fireworks.</span></label>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc8" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Occupancy:</strong> Maximum 299 people in the gymnasium at any time.</span></label>
-          <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc9" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Gas range:</strong> Designated person completes WCA stove training the week before the event. Unauthorized use forfeits deposit.</span></label>
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc9" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Gas range:</strong> If the gas range will be used, a designated person must complete WCA stove training during the week before the event (not on the day of the event). Use by an untrained or unauthorized person forfeits the entire deposit.</span></label>
 
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc11" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Liability &amp; guest responsibility:</strong> I assume full responsibility for the conduct of all guests, agents, and invitees while on WCA property. I assume full responsibility for all damages caused by Renter, guests, or invitees. I hold the WCA harmless from any loss, claims, or injury.</span></label>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc15" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Tables &amp; chairs:</strong> WCA tables and chairs are a courtesy only, not guaranteed to be sufficient, and may not be used outside the building. They will be wiped clean and returned exactly as found. A reference photo is posted at the door.</span></label>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc17" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Facility lock-up:</strong> Upon departure all doors must be locked and keys returned to the lock box. All lights, fans, and speakers off. All lower jalousies closed. All decorations and food removed. Contact WCA office for the complete facility rules and lock-up checklist.</span></label>
-          <div id="rc16-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc16" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Non-compliance charges:</strong> I understand that charges will be deducted from the security deposit for violations including failure to clean, unreturned keys, unauthorized alcohol use, no police officer on site, and other rule violations. Contact the WCA office for the complete non-compliance charge schedule.</span></label></div>
+          <div id="rc16-wrap"><label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--bg2);border-radius:6px"><input type="checkbox" id="rc16" onchange="rentChk()" style="width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer"><span><strong>Non-compliance charges:</strong> I understand these amounts will be deducted from the $300 security deposit: failure to clean facilities (gym floor, kitchen, bathrooms) — $100; rubbish inside and outside not bagged and hauled away — $50; tape not removed, or staples/nails used on any surface — $50; gym lights/fans not turned off, or louvers and doors not locked — $50; tables and chairs not returned as found — $50; no police officer or security company on site as required — full deposit; alcohol use without event insurance that includes alcohol coverage — full deposit; any illegal activity, including fireworks — full deposit; gas range used by an untrained or unauthorized person — full deposit; breakage or damage to WCA property — to be determined. Flagrant violations may result in forfeiture of the entire deposit and a ban from future use.</span></label></div>
         </div>
         <div style="margin:4px 0" id="rc12-wrap">
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--tx);cursor:pointer;line-height:1.6;padding:8px;background:var(--pa);border-radius:6px">
@@ -823,14 +853,14 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         </div>
       </div>
 
-      <p style="font-size:12px;color:var(--mu);margin-bottom:14px;line-height:1.65" id="rs-pay-instruction">After submitting, pay your $300 deposit via Zeffy to secure your date. Then email your Zeffy confirmation to <strong>wca66434@gmail.com</strong>. Balance is due 15 days before your event — use the <strong>Pay my balance</strong> tab. If your event is within 10 days, full payment is due now.</p>
+      <p style="font-size:12px;color:var(--mu);margin-bottom:14px;line-height:1.65" id="rs-pay-instruction">After submitting, pay your $300 deposit via Zeffy to secure your date. Then email your Zeffy confirmation to <strong>wca66434@gmail.com</strong>. The event fee balance is due 15 days before your event — use the <strong>Pay my balance</strong> tab. If your date is less than 2 weeks away, full payment is due now.</p>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="step-btn-back" onclick="rentGo(3)"><i class="ti ti-arrow-left" style="font-size:13px"></i>Back</button>
         <button class="submit-btn" id="rent-submit" onclick="rentSubmit('now')" style="width:auto" disabled>Submit &amp; pay now <i class="ti ti-credit-card" style="font-size:14px"></i></button>
         <button class="submit-btn pay-later-btn" id="rent-later" onclick="rentSubmit('later')" style="width:auto" disabled>Submit &amp; pay later <i class="ti ti-clock" style="font-size:14px"></i></button>
       </div>
-      <p id="rent-hold-note" style="font-size:11px;color:var(--mu);margin-top:8px;line-height:1.6">Either button sends your application to WCA. <strong>Either way, your date is held for 2 weeks from today.</strong> If your deposit (or full hourly payment) is not received within 2 weeks, the date is released.</p>
+      <p id="rent-hold-note" style="font-size:11px;color:var(--mu);margin-top:8px;line-height:1.6">Either button sends your application to WCA. <strong>As a courtesy, WCA will hold your date for 2 weeks from today.</strong> If your deposit (or full hourly payment) is not received within 2 weeks, the date is released.</p>
       <div class="submit-success" id="rent-success" style="border:1.5px solid #B8DECE;background:var(--glt)">
         <div class="ss-title"><i class="ti ti-circle-check" style="font-size:16px"></i>Application sent to WCA!</div>
         <div class="ss-sub" style="margin-bottom:12px">
@@ -852,7 +882,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
             </div>
             <div style="display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.65;color:var(--tx)">
               <div style="background:var(--dg);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;margin-top:1px">3</div>
-              <div><strong>WCA will email you within 1–2 business days</strong> to confirm your date is available and your payment has been received and confirmed. That email is your official booking confirmation. Balance is due 15 days before your event — pay it using the <strong>Pay My Balance</strong> tab above. If your event is within 10 days of today, full payment is due immediately.</div>
+              <div><strong>WCA will email you within 1–2 business days</strong> to confirm your date is available and your payment has been received and confirmed. That email is your official booking confirmation. The event fee balance is due 15 days before your event — pay it using the <strong>Pay my balance</strong> tab above. If your date is less than 2 weeks away, full payment is due now.</div>
             </div>
           </div>
           <div style="margin-top:12px;padding:10px 12px;background:var(--pa);border-radius:6px;font-size:11px;color:var(--br);line-height:1.6">
@@ -967,7 +997,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
     <div class="panel-ey">Use fee payment</div>
     <h2 class="panel-h2">Pay for your application</h2>
     <div class="panel-rule"></div>
-    <div class="n-info">Already applied — <strong>online or on a paper form</strong> — and just need to pay? You don't need to fill out another application. <strong>Rentals (Facility, Camping, Pavilion):</strong> your date is held for 2 weeks from the day you applied; the deposit is due within those 2 weeks. If your date is less than 2 weeks away, payment is due with your application. <strong>Facility Rental event fee:</strong> the balance is due 15 days before your event.</div>
+    <div class="n-info">Already applied — <strong>online or on a paper form</strong> — and just need to pay? You don't need to fill out another application. <strong>Rentals (Facility, Camping, Pavilion):</strong> your date is held for 2 weeks from the day you applied; the deposit is due within those 2 weeks. If your date is less than 2 weeks away, full payment is due with your application. <strong>Facility Rental event fee:</strong> the balance is due 15 days before your event.</div>
     <!-- V54: PAY LATER / PAY BALANCE — tells WCA who is paying for what, THEN opens Zeffy -->
     <div class="app-form" style="margin-top:16px;border-left:3px solid var(--dg)">
       <div style="font-size:14px;font-weight:700;color:var(--tx);margin-bottom:12px"><i class="ti ti-cash" style="color:var(--dg)"></i> Already applied — online or on paper? Pay here.</div>
@@ -1858,7 +1888,15 @@ function rentDueNow() {
   var balLabel = t.eventDeposit > 0 ? '"Facility Rental — $300 event deposit"'
                : (t.hourlyTotal === 0 && t.parkingTotal > 0) ? '"Car Wash fundraiser ($150)"'
                : '"Facility Rental — hourly use fee"';
-  return { amount: t.eventDeposit + t.hourlyTotal + t.parkingTotal, label: parts.join(' + '), balanceLabel: balLabel, hasDeposit: t.eventDeposit > 0 };
+  // V65: date less than 2 weeks away → FULL payment due with the application (event fee + deposit)
+  var soon = (typeof rentEventSoon === 'function') && rentEventSoon();
+  var amount = t.eventDeposit + t.hourlyTotal + t.parkingTotal;
+  if (soon && t.eventFeeTotal > 0) {
+    parts.splice(1, 0, '$' + t.eventFeeTotal.toLocaleString() + ' event fee');
+    amount += t.eventFeeTotal;
+    balLabel = '"Facility Rental — event fee / remaining balance"';
+  }
+  return { amount: amount, label: parts.join(' + '), balanceLabel: balLabel, hasDeposit: t.eventDeposit > 0, full: soon };
 }
 /* V56: event less than 2 weeks away → payment due with the application (no hold) */
 function rentEventSoon() {
@@ -1927,6 +1965,14 @@ function updateRentTerms() {
     rc16wrap.style.display = anyEvent ? 'block' : 'none';
     if(!anyEvent) { var rc16=document.getElementById('rc16'); if(rc16) rc16.checked=false; }
   }
+  // rc18 (kitchen cleaning fee): kitchen users only — Kitchen booked, gas range used, or Gym flat-fee / Gym & Lawn (kitchen included)
+  var rc18wrap = document.getElementById('rc18-wrap');
+  if(rc18wrap) {
+    var kitchenUser = ['rfc-kitchen','rfc-gym','rfc-gymlawn'].some(function(id){ var e=document.getElementById(id); return e && e.checked; }) ||
+                      (document.getElementById('rf-gas') && document.getElementById('rf-gas').value === 'yes');
+    rc18wrap.style.display = kitchenUser ? 'block' : 'none';
+    if(!kitchenUser) { var rc18=document.getElementById('rc18'); if(rc18) rc18.checked=false; }
+  }
   // rc13 (hourly cancellation): hourly only
   var rc13wrap = document.getElementById('rc13-wrap');
   if(rc13wrap) {
@@ -1980,6 +2026,13 @@ function calcRental() {
   }
 }
 
+function rentExtraChk() {
+  var gas = document.getElementById('rf-gas').value === 'yes';
+  document.getElementById('rf-stove-row').style.display = gas ? 'block' : 'none';
+  var fee = document.getElementById('rf-entryfee').value === 'yes';
+  document.getElementById('rf-entryamt-row').style.display = fee ? 'block' : 'none';
+  if (typeof sendHeight === 'function') sendHeight();
+}
 function rentValidate2() {
   const name = document.getElementById('rf-name').value.trim();
   const email = document.getElementById('rf-email').value.trim();
@@ -1994,6 +2047,10 @@ function rentValidate2() {
   const hours = document.getElementById('rf-hours') ? document.getElementById('rf-hours').value : '';
   if(!name||!email||!phone||!addr||!csz||!date||!purpose||!anyFac) {
     alert('Please fill in all required fields (*) and select at least one facility.');
+    return;
+  }
+  if(document.getElementById('rf-gas').value === 'yes' && !document.getElementById('rf-stove').value.trim()) {
+    alert('Please enter the name of the person who will complete stove training.');
     return;
   }
   if(anyHourly && !hours) {
@@ -2026,10 +2083,10 @@ function rentValidate2() {
   var rsHold   = document.getElementById('rent-hold-note');
   if(rsPmtDue) rsPmtDue.textContent = '$' + _due.amount.toLocaleString() + ' (' + _due.label + ')';
   if(rsInstr)  rsInstr.innerHTML = 'Both buttons send your application to WCA first. <strong>Pay now</strong> then opens Zeffy so you can pay <strong>$' + _due.amount.toLocaleString() + '</strong>. <strong>Pay later</strong> lets you pay from the <strong>Pay my balance</strong> tab before your hold date.' +
-    (_due.hasDeposit ? ' The event fee balance is due 15 days before your event; if your event is within 10 days, full payment is due now.' : '');
+    (_due.hasDeposit && !_soon ? ' The event fee balance is due 15 days before your event.' : '');
   if(rsHold) rsHold.innerHTML = _soon
-    ? '<strong style="color:#7a1c1c">Your event is less than 2 weeks away, so payment is due with your application.</strong> Please use <strong>Submit &amp; pay now</strong>.'
-    : 'Either button sends your application to WCA. <strong>Your date is held for 2 weeks from today.</strong> If payment is not received within 2 weeks, the date is released.';
+    ? '<strong style="color:#7a1c1c">Your date is less than 2 weeks away, so full payment ($' + _due.amount.toLocaleString() + ') is due with your application.</strong> Please use <strong>Submit &amp; pay now</strong>.'
+    : 'Either button sends your application to WCA. <strong>As a courtesy, WCA will hold your date for 2 weeks from today.</strong> If payment is not received within 2 weeks, the date is released.';
   updateRentTerms();
 }
 
@@ -2038,7 +2095,9 @@ function rentReset() {
   ['rf-org','rf-name','rf-email','rf-phone','rf-phone2','rf-addr','rf-csz','rf-date','rf-purpose','rf-sig','rf-print','rf-end'].forEach(id=>{
     const el=document.getElementById(id); if(el) el.value='';
   });
-  ['rf-alcohol','rf-gas','rf-hours'].forEach(id=>{ const el=document.getElementById(id); if(el) el.selectedIndex=0; });
+  ['rf-alcohol','rf-gas','rf-hours','rf-entryfee','rf-income'].forEach(id=>{ const el=document.getElementById(id); if(el) el.selectedIndex=0; });
+  ['rf-stove','rf-entryamt','rf-totalhours','rf-details'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  if(typeof rentExtraChk==='function') rentExtraChk();
   var hrow=document.getElementById('hourly-row'); if(hrow) hrow.style.display='none';
   var hcalc=document.getElementById('rf-calc'); if(hcalc) hcalc.textContent='—';
   // uncheck facilities
@@ -2047,7 +2106,7 @@ function rentReset() {
     if(cb){ cb.checked=false; const lbl=cb.closest('.fac-lbl'); if(lbl) lbl.classList.remove('checked'); }
   });
   // uncheck terms
-  ['rc1','rc2','rc3','rc4','rc5','rc6','rc7','rc8','rc9','rc11','rc12','rc13','rc14','rc15','rc16','rc17'].forEach(id=>{ const el=document.getElementById(id); if(el) el.checked=false; });
+  ['rc1','rc2','rc3','rc4','rc5','rc6','rc7','rc8','rc9','rc11','rc12','rc13','rc14','rc15','rc16','rc17','rc18'].forEach(id=>{ const el=document.getElementById(id); if(el) el.checked=false; });
   // reset UI
   document.getElementById('rent-success').style.display='none';
   setPayBtns('rent', 'off');
@@ -2085,7 +2144,8 @@ var RULE_LABELS = {
   rc14: 'No open fires or fireworks',
   rc15: 'Tables & chairs',
   rc16: 'Non-compliance charges',
-  rc17: 'Facility lock-up'
+  rc17: 'Facility lock-up',
+  rc18: 'Kitchen cleaning ($30 fee if not clean)'
 };
 function getFacilityRuleAcceptance(){
   function isRequired(id){
@@ -2176,7 +2236,7 @@ function rentSubmit(mode) {
   const _rorg     = document.getElementById('rf-org').value.trim() || '(individual)';
   const _rpurpose = document.getElementById('rf-purpose').value.trim();
   const _rphone2  = document.getElementById('rf-phone2').value.trim() || '(not provided)';
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key: 'b0b23799-d852-4bc3-ad54-b958bcccc705',subject:(mode==='later'?'[PAY LATER] ':'')+'WCA Rental — '+_rfac+' — '+_rdate,payment_choice:payChoice(mode),deposit_due_by:_rSoon?('DUE NOW — '+_dueBy):(_dueBy+' (2-week hold from submission — release date if unpaid)'),amount_due_now:'$'+rentDueNow().amount.toLocaleString()+' ('+rentDueNow().label+')',from_name:_rname,name:_rname,email:_remail,replyTo:_remail,phone:_rphone,alt_phone:_rphone2,organization:_rorg,mailing_address:_raddr+', '+_rcsz,facility:_rfac,type_of_use:_rtype,event_description:_rpurpose,alcohol_served:_ralcohol,gas_range_used:_rgas,date_requested:_rdate,expected_attendees:_rattend,start_time:_rstart,end_time:_rend,hours_requested:_rhours,total_rental_cost:_rTotalCost,payment_breakdown:_rBreakdown,prior_use:_rprior,rules_accepted_all:_rrulesAll,rules_accepted_detail:_rrules,typed_signature:_rsig,printed_name:_rprint,submitted:new Date().toLocaleString('en-US',{timeZone:'Pacific/Honolulu'})})})
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key: 'b0b23799-d852-4bc3-ad54-b958bcccc705',subject:(mode==='later'?'[PAY LATER] ':'')+'WCA Rental — '+_rfac+' — '+_rdate,payment_choice:payChoice(mode),deposit_due_by:_rSoon?('DUE NOW — '+_dueBy):(_dueBy+' (2-week hold from submission — release date if unpaid)'),amount_due_now:'$'+rentDueNow().amount.toLocaleString()+' ('+rentDueNow().label+')',from_name:_rname,name:_rname,email:_remail,replyTo:_remail,phone:_rphone,alt_phone:_rphone2,organization:_rorg,mailing_address:_raddr+', '+_rcsz,facility:_rfac,type_of_use:_rtype,event_description:_rpurpose,purpose_details:(document.getElementById('rf-details').value.trim()||'(none)'),alcohol_served:_ralcohol,gas_range_used:_rgas,stove_training_person:(document.getElementById('rf-stove').value.trim()||'(n/a)'),entry_fee_charged:(document.getElementById('rf-entryfee').value==='yes'?'Yes — '+(document.getElementById('rf-entryamt').value.trim()||'amount not given'):'No'),commercial_or_personal_income:(document.getElementById('rf-income').value==='yes'?'Yes — needs Executive Committee approval':'No'),total_hours_incl_setup:(document.getElementById('rf-totalhours').value||'(not given)'),date_requested:_rdate,expected_attendees:_rattend,start_time:_rstart,end_time:_rend,hours_requested:_rhours,total_rental_cost:_rTotalCost,payment_breakdown:_rBreakdown,prior_use:_rprior,rules_accepted_all:_rrulesAll,rules_accepted_detail:_rrules,typed_signature:_rsig,printed_name:_rprint,submitted:new Date().toLocaleString('en-US',{timeZone:'Pacific/Honolulu'})})})
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(!d.success){
@@ -2208,7 +2268,7 @@ function rentSubmit(mode) {
       if(_rsZeffyNote) _rsZeffyNote.style.display = 'block';
       var _rhs = document.getElementById('rent-hold-success');
       if(_rhs) _rhs.innerHTML = _rSoon
-        ? 'Your event is less than 2 weeks away — payment of $' + rentDueNow().amount.toLocaleString() + ' is due now, with your application.'
+        ? 'Your date is less than 2 weeks away — full payment of $' + rentDueNow().amount.toLocaleString() + ' is due now, with your application.'
         : 'Your date is held for 2 weeks — payment must be received by ' + _dueBy + ', or the date is released.';
       showPayNote('rent-paynote', mode, ZEFFY_RENTAL_URL, rentDueNow().balanceLabel, _dueBy);
       sendHeight();
@@ -2542,7 +2602,7 @@ function rentClearAll() {
   var rfgas = document.getElementById('rf-gas'); if(rfgas) rfgas.value='No';
   document.querySelectorAll('.fac-lbl').forEach(function(l){l.style.background='';l.style.color='';});
   document.querySelectorAll('input[id^="chk-tc"]').forEach(function(c){c.checked=false;});
-  ['rc1','rc2','rc3','rc4','rc5','rc6','rc7','rc8','rc9','rc11','rc12','rc13','rc14','rc15','rc16','rc17'].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=false;});
+  ['rc1','rc2','rc3','rc4','rc5','rc6','rc7','rc8','rc9','rc11','rc12','rc13','rc14','rc15','rc16','rc17','rc18'].forEach(function(id){var el=document.getElementById(id);if(el)el.checked=false;});
   rentBack(1);
   sendHeight();
 }
