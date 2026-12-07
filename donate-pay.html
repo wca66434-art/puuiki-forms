@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- WCA Donate & Pay — V62 — 12-6-26
+<!-- WCA Donate & Pay — V63 — 12-6-26
+     V63 changes (from V62): Membership Pay now, and the Membership choices on Pay my balance,
+     open the Zeffy membership campaign for the online membership year (2027 now) from
+     ZEFFY_MEMBERSHIP_URLS. A year with no campaign listed falls back to "WCA Payments".
      V62 changes (from V61): Rent a space and Car Wash now open the Zeffy "WCA Facility
      Rentals" campaign (ZEFFY_FACILITY_URL). Pay my balance: Facility Rental and Car Wash
      choices open it too. Membership, Other payments and Puʻuiki still open "WCA Payments".
@@ -980,10 +983,10 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         <select class="form-input" id="bal-form" onchange="balPick()">
           <option value="">Select the form you submitted…</option>
           <optgroup label="Membership">
-            <option data-amt="25"  data-item="your Membership tier — Individual">Membership — Individual ($25)</option>
-            <option data-amt="150" data-item="your Membership tier — Non-profit">Membership — Non-profit organization ($150)</option>
-            <option data-amt="250" data-item="your Membership tier — Business">Membership — Business ($250)</option>
-            <option data-amt="500" data-item="your Membership tier — Lifetime">Membership — Lifetime ($500)</option>
+            <option data-amt="25"  data-zeffy="membership" data-item="your Individual membership on the WCA Membership page">Membership — Individual ($25)</option>
+            <option data-amt="150" data-zeffy="membership" data-item="your Non-profit membership on the WCA Membership page">Membership — Non-profit organization ($150)</option>
+            <option data-amt="250" data-zeffy="membership" data-item="your Business membership on the WCA Membership page">Membership — Business ($250)</option>
+            <option data-amt="500" data-zeffy="membership" data-item="your Lifetime membership on the WCA Membership page">Membership — Lifetime ($500)</option>
           </optgroup>
           <optgroup label="Rent a space (Haleʻiwa gym, lawn, rooms)">
             <option data-amt="300" data-zeffy="facility" data-item="the event deposit item ($300) on the WCA Facility Rentals page">Facility Rental — $300 event deposit</option>
@@ -1381,6 +1384,16 @@ const ZEFFY_FACILITY_URL  = 'https://www.zeffy.com/en-US/ticketing/wca-facility-
 const ZEFFY_DONATIONS_URL = 'https://www.zeffy.com/en-US/donation-form/wca-donations';
 const ZEFFY_GENERAL_URL   = 'https://www.zeffy.com/en-US/ticketing/wca-payments-3';
 const ZEFFY_RENTAL_URL    = ZEFFY_FACILITY_URL;   // older name, kept so existing code keeps working
+/* Membership campaigns by membership year. Each year add the new Zeffy campaign link,
+   e.g.  2028: 'https://www.zeffy.com/en-US/ticketing/2028-...'.  A year with no link here
+   falls back to "WCA Payments". The year used is the ONLINE membership year (MEM_YEAR). */
+const ZEFFY_MEMBERSHIP_URLS = {
+  2027: 'https://www.zeffy.com/en-US/ticketing/2027-waialua-community-association-membership'
+};
+function zeffyMembershipUrl() {
+  var y = (typeof MEM_YEAR !== 'undefined') ? MEM_YEAR : new Date().getFullYear();
+  return ZEFFY_MEMBERSHIP_URLS[y] || ZEFFY_GENERAL_URL;
+}
 let curAmt = 25;
 let curMemo = 'WCA Operations Fund donation';
 let curTab = 'donate';
@@ -1448,7 +1461,7 @@ function updateMemo() {
   var ppBtnLocal = document.getElementById('pp-btn');
   var cardBtnLocal = document.getElementById('card-btn');
   var zeffyNoteLocal = document.getElementById('zeffy-manual-amount-note');
-  var zeffyTabUrls = { donate: ZEFFY_DONATIONS_URL, membership: ZEFFY_GENERAL_URL, carwash: ZEFFY_FACILITY_URL, other: ZEFFY_GENERAL_URL, balance: ZEFFY_GENERAL_URL };
+  var zeffyTabUrls = { donate: ZEFFY_DONATIONS_URL, membership: zeffyMembershipUrl(), carwash: ZEFFY_FACILITY_URL, other: ZEFFY_GENERAL_URL, balance: ZEFFY_GENERAL_URL };
   if (zeffyTabUrls[curTab]) {
     if(ppBtnLocal) {
       ppBtnLocal.href = zeffyTabUrls[curTab];
@@ -1706,10 +1719,10 @@ function memSubmit(mode) {
         throw new Error(d.message || 'Web3Forms submission failed');
       }
       setPayBtns('mem', 'sent', mode);
-      finishPayWindow(_payWin, true, ZEFFY_GENERAL_URL);
+      finishPayWindow(_payWin, true, zeffyMembershipUrl());
       document.getElementById('mem-success').style.display='block';
       var _tierTitle = memTier ? memTier.querySelector('.oc-title').textContent.trim() : '';
-      showPayNote('mem-paynote', mode, ZEFFY_GENERAL_URL, '"Membership — ' + _tierTitle + '"');
+      showPayNote('mem-paynote', mode, zeffyMembershipUrl(), '"Membership — ' + _tierTitle + '"');
       curAmt = memTier ? parseFloat(memTier.dataset.fixed) : 0;
       curMemo = 'WCA Membership — ' + _t + ' — ' + _n;
       document.getElementById('pay-lock-overlay').style.display = 'none';
@@ -2381,7 +2394,8 @@ function balSubmit() {
   var how  = document.getElementById('bal-how').value;
   var _bsel = document.getElementById('bal-form');
   var _bopt = _bsel.options[_bsel.selectedIndex];
-  var balUrl = (_bopt && _bopt.dataset.zeffy === 'facility') ? ZEFFY_FACILITY_URL : ZEFFY_GENERAL_URL;
+  var balUrl = (_bopt && _bopt.dataset.zeffy === 'facility') ? ZEFFY_FACILITY_URL
+             : (_bopt && _bopt.dataset.zeffy === 'membership') ? zeffyMembershipUrl() : ZEFFY_GENERAL_URL;
   var name = document.getElementById('bal-name').value.trim();
   var email = document.getElementById('bal-email').value.trim();
   var amt = parseFloat(document.getElementById('bal-amt').value);
