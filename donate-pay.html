@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<!-- WCA Donate & Pay — V61 — 12-6-26
+<!-- WCA Donate & Pay — V62 — 12-6-26
+     V62 changes (from V61): Rent a space and Car Wash now open the Zeffy "WCA Facility
+     Rentals" campaign (ZEFFY_FACILITY_URL). Pay my balance: Facility Rental and Car Wash
+     choices open it too. Membership, Other payments and Puʻuiki still open "WCA Payments".
+     Zeffy link settings rewritten (old comment still described PayPal).
      V61 changes (from V60): ONLINE MEMBERSHIP IS FOR NEXT YEAR FROM DECEMBER 1. From Dec 1
      (HST) the online membership form, its waiver, review screen and WCA email use next
      year (now 2027); the current year is offered as a paper form only. Jan 1 onward it is
@@ -982,12 +986,12 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
             <option data-amt="500" data-item="your Membership tier — Lifetime">Membership — Lifetime ($500)</option>
           </optgroup>
           <optgroup label="Rent a space (Haleʻiwa gym, lawn, rooms)">
-            <option data-amt="300" data-item="Parties/Events Deposit">Facility Rental — $300 event deposit</option>
-            <option data-amt=""    data-item="Gym/Lawn Rental Fee if it matches your amount — otherwise WCA Payments">Facility Rental — event fee / remaining balance</option>
-            <option data-amt=""    data-item="WCA Payments (enter your own amount)">Facility Rental — hourly use fee</option>
+            <option data-amt="300" data-zeffy="facility" data-item="the event deposit item ($300) on the WCA Facility Rentals page">Facility Rental — $300 event deposit</option>
+            <option data-amt=""    data-zeffy="facility" data-item="your rental fee item (Gym, Lawn, or Gym &amp; Lawn) on the WCA Facility Rentals page">Facility Rental — event fee / remaining balance</option>
+            <option data-amt=""    data-zeffy="facility" data-item="the hourly item for your space on the WCA Facility Rentals page">Facility Rental — hourly use fee</option>
           </optgroup>
           <optgroup label="Car wash">
-            <option data-amt="150" data-item="Car Wash">Car Wash fundraiser ($150)</option>
+            <option data-amt="150" data-zeffy="facility" data-item="Car Wash ($150) on the WCA Facility Rentals page">Car Wash fundraiser ($150)</option>
           </optgroup>
           <optgroup label="Puʻuiki Beach Park">
             <option data-amt=""    data-item="WCA Payments (enter your own amount)">Puʻuiki Camping</option>
@@ -1261,8 +1265,7 @@ body{font-family:var(--sans);font-weight:300;color:var(--tx);background:var(--pa
         <div id="pay-amount-due-val" style="font-size:22px;font-weight:700;color:#fff;font-family:var(--serif)">$0</div>
       </div>
       <div id="zeffy-manual-amount-note" style="display:none;margin:0 0 10px;padding:10px 14px;background:rgba(255,255,255,0.08);border-left:3px solid var(--co);border-radius:0 8px 8px 0;font-size:12px;color:#F0D8C0;line-height:1.6">
-        <strong>Important:</strong> Zeffy does not receive this amount automatically. On Zeffy's page, select the item matching your payment if one exists (e.g., Car Wash, your Membership tier, Parties/Events Deposit, or Gym/Lawn Rental Fee) — or if there's no matching listed item, select <strong>WCA Payments</strong> and enter the amount and a note of what it's for. Double-check it before sending.
-      </div>
+        <strong>Important:</strong> Zeffy does not receive this amount automatically. On Zeffy's page, select the item that matches your payment (for example Car Wash, the event deposit, or your membership tier) and check the amount before you pay.</div>
       <div class="pay-amt-section" id="pay-amt-section">
         <div class="pay-amt-lbl">Choose an amount</div>
         <div class="tier-grid" id="tier-grid">
@@ -1365,26 +1368,19 @@ var FUNDS = [
    ════════════════════════════════════════════════════════ */
 
 const PP_BASE = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=wca66434%40gmail.com&currency_code=USD';
-/* ZEFFY_RENTAL_URL — Facility Rental ONLY. Replace this PLACEHOLDER once
-   your Facility Rental Zeffy Pay-What-You-Can / open-amount form is built.
-   Rental amounts vary continuously (deposit, hourly full-payment, or
-   balance) rather than being one of a few fixed prices, so — same as
-   camping-rental.html — this is ONE open-amount Zeffy form, not a
-   fixed-price ticket. The renter must type the amount shown in the
-   sidebar's "Amount due" box themselves on Zeffy's page. Zeffy has no
-   equivalent to PayPal's amount-in-URL trick that PP_BASE above relies
-   on, which is why Rental needs its own separate link here.
-   Donations, Membership, Car Wash, Other Payments, and Pay My Balance
-   still use PayPal via PP_BASE — those have NOT been migrated to Zeffy
-   yet; that's separate, still-pending work. */
-const ZEFFY_RENTAL_URL = 'https://www.zeffy.com/en-US/ticketing/wca-payments-3'; // WCA's real general Zeffy portal — same link used for Camping and Pavilion. Renter must pick the matching category/amount once there.
-/* ZEFFY_DONATIONS_URL — WCA's dedicated Zeffy donation form, separate from
-   the general wca-payments-3 portal above. Matches the two-QR-code split
-   already in use: one QR for general payments, one QR for donations. */
+/* ══ ZEFFY LINKS — change a campaign link here only ══
+   ZEFFY_FACILITY_URL  — "WCA Facility Rentals" campaign: Rent a space AND Car Wash
+                          (Car Wash is an item inside this campaign).
+   ZEFFY_DONATIONS_URL — Donate tab.
+   ZEFFY_GENERAL_URL   — "WCA Payments" general portal: Membership, Other payments,
+                          and Puʻuiki choices on Pay my balance, until their own
+                          campaigns are linked. Do NOT delete this campaign in Zeffy —
+                          the printed general QR code points to it.
+   Zeffy cannot receive an amount from this page; the payer picks the item / enters it. */
+const ZEFFY_FACILITY_URL  = 'https://www.zeffy.com/en-US/ticketing/wca-facility-rentals';
 const ZEFFY_DONATIONS_URL = 'https://www.zeffy.com/en-US/donation-form/wca-donations';
-/* ZEFFY_GENERAL_URL — same portal as ZEFFY_RENTAL_URL, aliased under a
-   clearer name now that Car Wash and Other Payments route through it too. */
-const ZEFFY_GENERAL_URL = ZEFFY_RENTAL_URL;
+const ZEFFY_GENERAL_URL   = 'https://www.zeffy.com/en-US/ticketing/wca-payments-3';
+const ZEFFY_RENTAL_URL    = ZEFFY_FACILITY_URL;   // older name, kept so existing code keeps working
 let curAmt = 25;
 let curMemo = 'WCA Operations Fund donation';
 let curTab = 'donate';
@@ -1452,7 +1448,7 @@ function updateMemo() {
   var ppBtnLocal = document.getElementById('pp-btn');
   var cardBtnLocal = document.getElementById('card-btn');
   var zeffyNoteLocal = document.getElementById('zeffy-manual-amount-note');
-  var zeffyTabUrls = { donate: ZEFFY_DONATIONS_URL, membership: ZEFFY_GENERAL_URL, carwash: ZEFFY_GENERAL_URL, other: ZEFFY_GENERAL_URL, balance: ZEFFY_GENERAL_URL };
+  var zeffyTabUrls = { donate: ZEFFY_DONATIONS_URL, membership: ZEFFY_GENERAL_URL, carwash: ZEFFY_FACILITY_URL, other: ZEFFY_GENERAL_URL, balance: ZEFFY_GENERAL_URL };
   if (zeffyTabUrls[curTab]) {
     if(ppBtnLocal) {
       ppBtnLocal.href = zeffyTabUrls[curTab];
@@ -1776,9 +1772,9 @@ function cwSubmit(mode) {
         throw new Error(d.message || 'Web3Forms submission failed');
       }
       setPayBtns('cw', 'sent', mode);
-      finishPayWindow(_payWin, true, ZEFFY_GENERAL_URL);
+      finishPayWindow(_payWin, true, ZEFFY_FACILITY_URL);
       document.getElementById('cw-success').style.display='block';
-      showPayNote('cw-paynote', mode, ZEFFY_GENERAL_URL, '"Car Wash fundraiser ($150)"');
+      showPayNote('cw-paynote', mode, ZEFFY_FACILITY_URL, '"Car Wash fundraiser ($150)"');
       document.getElementById('pay-lock-overlay').style.display='none';
       curAmt=150;
       curMemo='WCA Car Wash — '+date+' — '+(org||fullname);
@@ -2383,6 +2379,9 @@ function balChk() {
 function balSubmit() {
   var form = document.getElementById('bal-form').value;
   var how  = document.getElementById('bal-how').value;
+  var _bsel = document.getElementById('bal-form');
+  var _bopt = _bsel.options[_bsel.selectedIndex];
+  var balUrl = (_bopt && _bopt.dataset.zeffy === 'facility') ? ZEFFY_FACILITY_URL : ZEFFY_GENERAL_URL;
   var name = document.getElementById('bal-name').value.trim();
   var email = document.getElementById('bal-email').value.trim();
   var amt = parseFloat(document.getElementById('bal-amt').value);
@@ -2407,10 +2406,10 @@ function balSubmit() {
   }).then(function(r){ return r.json(); })
     .then(function(d){
       if (!d.success) throw new Error(d.message || 'Web3Forms submission failed');
-      finishPayWindow(w, true, ZEFFY_GENERAL_URL);
+      finishPayWindow(w, true, balUrl);
       b.innerHTML = '<i class="ti ti-check"></i> WCA notified';
       document.getElementById('bal-success').style.display = 'block';
-      showPayNote('bal-paynote', 'now', ZEFFY_GENERAL_URL, '');
+      showPayNote('bal-paynote', 'now', balUrl, '');
       sendHeight();
     })
     .catch(function(e){
